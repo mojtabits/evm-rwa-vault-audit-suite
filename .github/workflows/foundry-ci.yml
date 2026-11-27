@@ -1,4 +1,4 @@
-name: Foundry Solidity 0.8.24 Exploit PoC & Fuzz Suite
+﻿name: Foundry Solidity 0.8.24 Exploit PoC & Fuzz Suite
 
 on:
   push:
@@ -21,3 +21,6 @@ jobs:
 
       - name: Run Critical/High Exploit PoCs & 256-Run Fuzz Invariants
         run: forge test -vvv
+
+      - name: Run Python RWA Compliance ETL & Reorg Reconciliation Unit Tests
+        run: python3 -m unittest discover -s python_indexer -t . -p "test_*.py" -v
