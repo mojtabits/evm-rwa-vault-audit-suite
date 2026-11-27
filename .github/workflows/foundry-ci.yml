@@ -1,0 +1,23 @@
+name: Foundry Solidity 0.8.24 Exploit PoC & Fuzz Suite
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  foundry-audit-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Foundry Toolchain
+        uses: foundry-rs/foundry-toolchain@v1
+        with:
+          version: nightly
+
+      - name: Compile Contracts & Check Bytecode Sizes
+        run: forge build --sizes
+
+      - name: Run Critical/High Exploit PoCs & 256-Run Fuzz Invariants
+        run: forge test -vvv
